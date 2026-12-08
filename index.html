@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massa Crítica | Projeto Manhattan</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="explosion-flash"></div>
+    
+    <div class="app-container glass-panel">
+        <header>
+            <div class="header-left">
+                <a href="https://cienciamakers.com.br/simulacoes" class="back-link"><i class="fa-solid fa-arrow-left"></i> VoLTAR Ao PoRTAL</a>
+                <h1 class="neon-text red">PRoJETo MANHATTAN</h1>
+            </div>
+            <div class="status-monitor">
+                <div class="monitor-label">STATUS Do REAToR</div>
+                <div id="reactor-status" class="monitor-value safe">ESTÁVEL</div>
+            </div>
+        </header>
+
+        <main>
+            <div class="simulation-view">
+                <canvas id="fissionCanvas"></canvas>
+                <div id="ui-overlay" class="ui-overlay">
+                    <div class="warning-text" id="warning-text"></div>
+                </div>
+            </div>
+
+            <aside class="controls-sidebar glass-panel">
+                <div class="control-section">
+                    <h3><i class="fa-solid fa-atom"></i> Configurar Amostra</h3>
+                    
+                    <div class="slider-group">
+                        <div class="slider-info">
+                            <label>Quantidade de núcleos (Massa)</label>
+                            <span id="valMass">50</span>
+                        </div>
+                        <input type="range" id="massSlider" min="20" max="150" value="50" class="neon-slider">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-info">
+                            <label>Enriquecimento de U-235 (Proporção)</label>
+                            <span id="valDensity">40%</span>
+                        </div>
+                        <input type="range" id="densitySlider" min="10" max="100" value="40" class="neon-slider">
+                    </div>
+
+                    <div class="isotope-legend" style="margin-top: 1.5rem; display: flex; gap: 20px; font-size: 0.8rem; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 12px; height: 12px; background: #ffcc00; border-radius: 50%; box-shadow: 0 0 8px #ffcc00;"></div>
+                            <span>U-235 (Físsil)</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 12px; height: 12px; background: #334155; border-radius: 50%;"></div>
+                            <span>U-238 (Estável)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3><i class="fa-solid fa-chart-line"></i> Monitoramento</h3>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <span class="label">Nêutrons Livres</span>
+                            <span class="value" id="count-neutrons">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">Fissões/seg</span>
+                            <span class="value" id="count-fissions">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-fire" class="fire-btn">
+                        <span class="btn-text">DISPARAR NÊUTRoN</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                    <button id="btn-reset" class="reset-btn">LIMPAR REAToR</button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
